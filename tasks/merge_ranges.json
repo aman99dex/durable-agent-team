@@ -1,0 +1,14 @@
+{
+  "title": "Add merge_ranges",
+  "description": "merge_ranges(ranges) takes a list of [start, end] pairs of whole numbers, both ends included, in any order. It returns the merged list sorted by start. Ranges that overlap or directly follow each other (such as [1, 3] and [4, 6]) become one. A pair whose start is larger than its end is reversed first. The input list must not be changed.",
+  "function": "merge_ranges",
+  "cases": [
+    {"args": [[[1, 3], [2, 6], [8, 10]]], "expected": [[1, 6], [8, 10]]},
+    {"args": [[]], "expected": []},
+    {"args": [[[1, 3], [4, 6]]], "expected": [[1, 6]]},
+    {"args": [[[5, 1]]], "expected": [[1, 5]], "hidden": true},
+    {"args": [[[1, 10], [2, 3]]], "expected": [[1, 10]], "hidden": true},
+    {"args": [[[8, 9], [-3, -1], [0, 0]]], "expected": [[-3, 0], [8, 9]], "hidden": true},
+    {"args": [[[1, 3], [5, 6]]], "expected": [[1, 3], [5, 6]], "hidden": true}
+  ]
+}

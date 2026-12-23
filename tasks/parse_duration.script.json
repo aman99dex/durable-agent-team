@@ -1,0 +1,47 @@
+{
+  "researcher": [
+    {
+      "requirements": [
+        "Return the total number of seconds",
+        "Accept d, h, m, s, each at most once, larger first",
+        "Return None for anything else"
+      ],
+      "edge_cases": [
+        "empty text",
+        "number without a unit",
+        "units out of order",
+        "0s is zero, not None"
+      ],
+      "approach": "One regular expression that must match the whole text."
+    }
+  ],
+  "coder": [
+    {
+      "code": "import re\n\nUNITS = {\"d\": 86400, \"h\": 3600, \"m\": 60, \"s\": 1}\n\n\ndef parse_duration(text):\n    parts = re.findall(r\"(\\d+)([dhms])\", text)\n    return sum(int(n) * UNITS[u] for n, u in parts) or None\n",
+      "notes": "Finds every number and unit."
+    },
+    {
+      "code": "import re\n\nPATTERN = re.compile(r\"(?:(\\d+)d)?(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?\")\n\n\ndef parse_duration(text):\n    match = PATTERN.fullmatch(text.strip())\n    if not match or not any(match.groups()):\n        return None\n    d, h, m, s = (int(g or 0) for g in match.groups())\n    return d * 86400 + h * 3600 + m * 60 + s\n",
+      "notes": "The whole text must match."
+    },
+    {
+      "code": "import re\n\nPATTERN = re.compile(r\"(?:([0-9]+)d)?(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?\")\n\n\ndef parse_duration(text):\n    match = PATTERN.fullmatch(text.strip())\n    if not match or not any(match.groups()):\n        return None\n    d, h, m, s = (int(g or 0) for g in match.groups())\n    return d * 86400 + h * 3600 + m * 60 + s\n",
+      "notes": "ASCII digits only."
+    }
+  ],
+  "reviewer": [
+    {
+      "findings": [
+        {
+          "severity": "blocking",
+          "message": "\\d also matches digits outside ASCII: parse_duration('\u0663h') gives 10800, but the brief allows only plain whole numbers."
+        }
+      ],
+      "summary": "Correct for ordinary input, too permissive about digits."
+    },
+    {
+      "findings": [],
+      "summary": "Matches the brief."
+    }
+  ]
+}

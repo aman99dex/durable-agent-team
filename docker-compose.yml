@@ -1,0 +1,11 @@
+# Temporal for development: one process with its web UI. State is kept in a file, so runs
+# survive "docker compose restart". Production needs a real cluster or Temporal Cloud.
+services:
+  temporal:
+    image: temporalio/temporal:latest
+    command: server start-dev --ip 0.0.0.0 --db-filename /data/temporal.db
+    user: root  # the volume belongs to root
+    ports: ["127.0.0.1:7233:7233", "127.0.0.1:8233:8233"]
+    volumes: [temporal:/data]
+volumes:
+  temporal:

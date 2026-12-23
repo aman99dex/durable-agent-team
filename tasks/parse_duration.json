@@ -1,0 +1,17 @@
+{
+  "title": "Add parse_duration",
+  "description": "parse_duration(text) turns a duration such as '1h30m' into a whole number of seconds. Units are d, h, m and s. Each unit may appear at most once, and larger units come first. Every part is a whole number followed by its unit, with nothing else in between. Spaces around the whole text are ignored. Return null (None) for anything else, including an empty text or a number without a unit.",
+  "function": "parse_duration",
+  "cases": [
+    {"args": ["1h30m"], "expected": 5400},
+    {"args": ["45s"], "expected": 45},
+    {"args": [" 2d "], "expected": 172800},
+    {"args": [""], "expected": null},
+    {"args": ["90"], "expected": null},
+    {"args": ["30m1h"], "expected": null, "hidden": true},
+    {"args": ["1h1h"], "expected": null, "hidden": true},
+    {"args": ["1h 30m"], "expected": null, "hidden": true},
+    {"args": ["1h30"], "expected": null, "hidden": true},
+    {"args": ["0s"], "expected": 0, "hidden": true}
+  ]
+}
