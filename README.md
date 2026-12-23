@@ -1,4 +1,4 @@
-# durable-agent-team
+# Durable Agent Team: a multi-agent coding team on Temporal and LangGraph
 
 Three AI agents write a Python function together. A Researcher writes a brief, a Coder writes the
 code, a sandbox runs it, a Reviewer looks for bugs, and a human approves. The result becomes a Git
@@ -112,3 +112,9 @@ CI also runs the sandbox tests on gVisor.
 ## Read more
 
 [`docs/WHAT_BROKE.md`](docs/WHAT_BROKE.md) · [`docs/adr/`](docs/adr/) · [`LEARN.md`](LEARN.md), the project taught from zero
+
+## Related projects
+
+- [agent-approval-gate](https://github.com/aman99dex/agent-approval-gate): human approval before an agent does anything risky
+- [agent-code-sandbox](https://github.com/aman99dex/agent-code-sandbox): run AI-generated Python safely in gVisor
+- [trajectory-eval-gate](https://github.com/aman99dex/trajectory-eval-gate): CI checks for an agent's tool calls
