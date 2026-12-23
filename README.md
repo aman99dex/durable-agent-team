@@ -1,3 +1,5 @@
+<img src="docs/banner.svg" width="100%" alt="Durable Agent Team. Kill the worker, the work carries on: the Reviewer is killed, a new worker runs only that step again, you approve, and the result becomes a Git branch.">
+
 # Durable Agent Team: a multi-agent coding team on Temporal and LangGraph
 
 Three AI agents write a Python function together. A Researcher writes a brief, a Coder writes the
