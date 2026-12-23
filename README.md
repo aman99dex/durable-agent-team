@@ -120,3 +120,7 @@ CI also runs the sandbox tests on gVisor.
 - [agent-approval-gate](https://github.com/aman99dex/agent-approval-gate): human approval before an agent does anything risky
 - [agent-code-sandbox](https://github.com/aman99dex/agent-code-sandbox): run AI-generated Python safely in gVisor
 - [trajectory-eval-gate](https://github.com/aman99dex/trajectory-eval-gate): CI checks for an agent's tool calls
+
+## License
+
+[MIT](LICENSE).
